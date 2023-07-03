@@ -39,8 +39,22 @@ As it can be seen, the time difference is low (less than 20%), so the more relia
 
 To identify, what should be tested, the test coverage is used.
 
+Usually we use `istanbul` coverage, because it is more precise and detailed.
+The `istanbul` format contains the following metrics:
 
+- Statement coverage
+- Branch coverage
+- Function coverage 
+- Line coverage 
+- Uncovered Lines
+
+A good description of these metrics may be found here: https://stackoverflow.com/a/36697606/9154188 
+
+To preview a beautiful version of the coverage report, in config we generate report as `html`, which could be found in: `/coverage/index.html`
+
+The good threshold for coverage is 80% for all the criteria (you should be especially careful with branch coverage)
 
 ## How can we speed up the testing process?
 
-
+1. Use `shallowMount` and `stubs` for large nested components
+2. Mount the component as rare, as possible

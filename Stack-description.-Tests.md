@@ -15,5 +15,32 @@ Vue [suggests](https://vuejs.org/guide/scaling-up/testing.html#recommendation) s
 | Vitest    | 0.32.2  | used in NP, puar integration with IDE, strainge issues with mocking of global instances such as router |
 | Peeky     | 0.14.2  | last update - Sep 25 2022, low number of contributors and sponsors -> project seem to be dead          |
 | vite-jest | 0.1.4   | dead repo |
-| Jest      | 29.5.0  | Questionary usage with vite - TODO - check |
+| Jest      | 29.5.0  | Couldn't be used with Vite, but still recommended for webpack-based apps |
+
+From these all, we select `vitest` + `@vue/test-utils` due to the absence of any other alternatives
+
+
+## jsdom or happy-dom
+
+There are several utilits, which may be used for mounting: [jsdom](https://www.npmjs.com/package/jsdom) and [happy-dom](https://www.npmjs.com/package/happy-dom) are the most common. jsdom is a mor classical an popular library, while happy-dom named a bit faster
+
+### NP benchmark with 953 tests from 113 test files
+
+| env                | timing |
+|--------------------|--------|
+| node 16, jsdom     | `Duration  61.43s (transform 29.78s, setup 4ms, collect 289.00s, tests 47.14s, environment 31.48s, prepare 9.19s)` |
+| node 16, happy-dom | `Duration  60.65s (transform 31.10s, setup 1ms, collect 273.71s, tests 68.54s, environment 9.63s, prepare 34.78s)` |
+| node 18, jsdom     | `Duration  62.38s (transform 29.75s, setup 8ms, collect 272.24s, tests 51.99s, environment 33.40s, prepare 7.22s)` |
+| node 18, happy-dom | `Duration  54.42s (transform 29.89s, setup 2ms, collect 201.10s, tests 57.89s, environment 10.30s, prepare 7.86s)` |
+
+As it can be seen, the time difference is low (less than 20%), so the more reliable tool was selected for this case
+
+## How much should I test?
+
+To identify, what should be tested, the test coverage is used.
+
+
+
+## How can we speed up the testing process?
+
 

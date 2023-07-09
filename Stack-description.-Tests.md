@@ -16,6 +16,7 @@ Vue [suggests](https://vuejs.org/guide/scaling-up/testing.html#recommendation) s
 | Peeky     | 0.14.2  | last update - Sep 25 2022, low number of contributors and sponsors -> project seem to be dead          |
 | vite-jest | 0.1.4   | dead repo |
 | Jest      | 29.5.0  | Couldn't be used with Vite, but still recommended for webpack-based apps. Jest may work with vue-jsx, when it works with `.ts` files rather than `.vue` ones (example - [`naive-ui`](https://github.com/tusen-ai/naive-ui/blob/main/jest.config.js)) |
+| [Vue3-jest](https://github.com/vuejs/vue-jest) | 29.2.4 | Seem to build `.vue` files for Jest |
 
 From these all, we select `vitest` + `@vue/test-utils` due to the absence of any other alternatives
 

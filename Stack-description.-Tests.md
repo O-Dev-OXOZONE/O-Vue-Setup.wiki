@@ -4,7 +4,7 @@
 2. Tests may cover **many test cases in one time**: with `it.each` syntax, you can cover many branches to be tested without code duplication
 3. When you **refactor** (and we do this in our projects), there is always a risk of unexpected changes in functionality, which may even affect the end-users
 4. Even a small boolean-based logic may sometimes be confusing for developer, so the tests are the **self-check** mechanism
-5. Tests also work as a **documentation**. For instance, you write a package with some logic and tests may help someone to understand, whow to use the functions.
+5. Tests also work as a **documentation**. For instance, you write a package with some logic and tests may help someone to understand, how to use the functions.
 
 ## Vue & vite unit-test tools
 
@@ -20,9 +20,9 @@ Vue [suggests](https://vuejs.org/guide/scaling-up/testing.html#recommendation) s
 
 ### Viest vs Jest
 
-Official vue documentation suggest `vitest` as a main testing framework for apps, build with `vite`. On the other hand, `jest` istll ramains the most popular solution for frontend testing. 
+Official `vue` documentation suggest `vitest` as a main testing framework for apps, build with `vite`. On the other hand, `jest` still remains the most popular solution for frontend testing. 
 
-The comparison of usage of the frameworks is awailable by the following [link](https://npmtrends.com/@vue/vue3-jest-vs-jest-vs-vitest-vs-vue-jest). The link shows, that `vitest` is more common for `vue` apps and its popularity increases. At the same time, `jest` [leads](https://npmtrends.com/jasmine-vs-jest-vs-mocha-vs-vitest) in the domain of all javascript and typescript development.
+The comparison of usage of the frameworks is available by the following [link](https://npmtrends.com/@vue/vue3-jest-vs-jest-vs-vitest-vs-vue-jest). The link shows, that `vitest` is more common for `vue` apps and its popularity increases. At the same time, `jest` [leads](https://npmtrends.com/jasmine-vs-jest-vs-mocha-vs-vitest) in the domain of all javascript and typescript development.
 
 Due to the fact, that we've selected `vite` as a build tool for this template, the usage of `vitest` is reasonable, because of [the same environment setup](https://vitest.dev/guide/comparisons.html#jest), meanwhile, `jest` uses other tools such as `babel`.
 
@@ -34,16 +34,16 @@ From these all, we select `vitest` + `@vue/test-utils`
 
 ## jsdom or happy-dom
 
-There are several utilits, which may be used for mounting: [jsdom](https://www.npmjs.com/package/jsdom) and [happy-dom](https://www.npmjs.com/package/happy-dom) are the most common. jsdom is a mor classical an popular library, while happy-dom named a bit faster
+There are several utilits, which may be used for mounting: [`jsdom`](https://www.npmjs.com/package/jsdom) and [`happy-dom`](https://www.npmjs.com/package/happy-dom) are the most common. `jsdom` is a more classical and [popular](https://npmtrends.com/happy-dom-vs-jsdom) library, while `happy-dom` named a bit faster
 
 ### NP benchmark with 953 tests from 113 test files
 
-| env                | timing |
-|--------------------|--------|
-| node 16, jsdom     | `Duration  61.43s (transform 29.78s, setup 4ms, collect 289.00s, tests 47.14s, environment 31.48s, prepare 9.19s)` |
-| node 16, happy-dom | `Duration  60.65s (transform 31.10s, setup 1ms, collect 273.71s, tests 68.54s, environment 9.63s, prepare 34.78s)` |
-| node 18, jsdom     | `Duration  62.38s (transform 29.75s, setup 8ms, collect 272.24s, tests 51.99s, environment 33.40s, prepare 7.22s)` |
-| node 18, happy-dom | `Duration  54.42s (transform 29.89s, setup 2ms, collect 201.10s, tests 57.89s, environment 10.30s, prepare 7.86s)` |
+| env                  | timing |
+|----------------------|--------|
+| node 16, `jsdom`     | `Duration  61.43s (transform 29.78s, setup 4ms, collect 289.00s, tests 47.14s, environment 31.48s, prepare 9.19s)` |
+| node 16, `happy-dom` | `Duration  60.65s (transform 31.10s, setup 1ms, collect 273.71s, tests 68.54s, environment 9.63s, prepare 34.78s)` |
+| node 18, `jsdom`     | `Duration  62.38s (transform 29.75s, setup 8ms, collect 272.24s, tests 51.99s, environment 33.40s, prepare 7.22s)` |
+| node 18, `happy-dom` | `Duration  54.42s (transform 29.89s, setup 2ms, collect 201.10s, tests 57.89s, environment 10.30s, prepare 7.86s)` |
 
 As it can be seen, the time difference is low (less than 20%), so the more reliable tool was selected for this case
 

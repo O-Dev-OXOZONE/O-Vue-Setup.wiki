@@ -70,3 +70,9 @@ The good threshold for coverage is 80% for all the criteria (you should be espec
 
 1. Use `shallowMount` and `stubs` for large nested components
 2. Mount the component as rare, as possible
+
+## A few advices
+
+1. Use `npx vitest --coverage` to measure coverage just during tests development
+2. Use debugger - https://vitest.dev/guide/debugging.html#vscode
+3. Use `npx vitest --ui` to debug tests

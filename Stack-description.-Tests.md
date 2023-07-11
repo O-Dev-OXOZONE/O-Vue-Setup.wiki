@@ -15,11 +15,22 @@ Vue [suggests](https://vuejs.org/guide/scaling-up/testing.html#recommendation) s
 | Vitest    | 0.32.2  | used in NP, puar integration with IDE, strainge issues with mocking of global instances such as router |
 | Peeky     | 0.14.2  | last update - Sep 25 2022, low number of contributors and sponsors -> project seem to be dead          |
 | vite-jest | 0.1.4   | dead repo |
-| Jest      | 29.5.0  | Couldn't be used with Vite, but still recommended for webpack-based apps. Jest may work with vue-jsx, when it works with `.ts` files rather than `.vue` ones (example - [`naive-ui`](https://github.com/tusen-ai/naive-ui/blob/main/jest.config.js)) |
-| [Vue3-jest](https://github.com/vuejs/vue-jest) | 29.2.4 | Seem to build `.vue` files for Jest |
+| Jest      | 29.5.0  | the most popular solution for frontend testing in general|
+| [Vue3-jest](https://github.com/vuejs/vue-jest) | 29.2.4 | builds `.vue` files for Jest |
 
-From these all, we select `vitest` + `@vue/test-utils` due to the absence of any other alternatives
+### Viest vs Jest
 
+Official vue documentation suggest `vitest` as a main testing framework for apps, build with `vite`. On the other hand, `jest` istll ramains the most popular solution for frontend testing. 
+
+The comparison of usage of the frameworks is awailable by the following [link](https://npmtrends.com/@vue/vue3-jest-vs-jest-vs-vitest-vs-vue-jest). The link shows, that `vitest` is more common for `vue` apps and its popularity increases. At the same time, `jest` [leads](https://npmtrends.com/jasmine-vs-jest-vs-mocha-vs-vitest) in the domain of all javascript and typescript development.
+
+Due to the fact, that we've selected `vite` as a build tool for this template, the usage of `vitest` is reasonable, because of [the same environment setup](https://vitest.dev/guide/comparisons.html#jest), meanwhile, `jest` uses other tools such as `babel`.
+
+One more advantage of the `vitest` is its [velocity](https://vitest.dev/guide/comparisons.html). The `vitest` is fast due to the possibility of concurrent tests runs. However, NP benchmark didn't show any significant advantage of `vitest` in its runtime. On the other hand, there are several benchmarks, which support this idea: [[1]](https://dev.to/mbarzeev/from-jest-to-vitest-migration-and-benchmark-23pl), [[2]](https://www.reddit.com/r/reactjs/comments/10zyse3/is_jest_still_faster_than_vitest/)
+
+Additionally, `vitest` supports asynchronous `describe` statements, which improves the experience of the developers. 
+
+From these all, we select `vitest` + `@vue/test-utils`
 
 ## jsdom or happy-dom
 

@@ -66,6 +66,10 @@ To preview a beautiful version of the coverage report, in config we generate rep
 
 The good threshold for coverage is 80% for all the criteria (you should be especially careful with branch coverage)
 
+### c(v)8 vs istanbul coverage tools
+
+c(v)8 is more [popular](https://npmtrends.com/@vitest/coverage-c8-vs-@vitest/coverage-istanbul-vs-@vitest/coverage-v8) than istanbul for vite, but is seems, that for vue apps istanbul is more accurate - it insists the emits testing and has more deep logic behind branch-coverage. Some [reference](https://github.com/jestjs/jest/issues/11188) in support of istanbul
+
 ## How can we speed up the testing process?
 
 1. Use `shallowMount` and `stubs` for large nested components
